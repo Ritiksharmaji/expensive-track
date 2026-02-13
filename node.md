@@ -477,3 +477,5 @@ have to add the feactures are
 1. login and registration
 2. user-profile
 3. filter features based on months, year, weeks:
+
+## ============== now we are going to create a mobile and web with MERN application for expenses tracker ===
