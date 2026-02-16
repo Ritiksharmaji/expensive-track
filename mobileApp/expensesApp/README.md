@@ -1,0 +1,56 @@
+## ---------- setup project ----
+1) to install hte expo react native project: npx create-expo-app@latest
+2) then reset the application 
+3) then install the expo router to nativegate : npx expo install expo-router react-native-safe-area-context react-native-screens expo-linking expo-constants expo-status-bar
+4) and we can follow the instaction which is align in the website: https://docs.expo.dev/router/installation/
+5) now we need to setup the entry point of application for router: 
+6) ![alt text](image.png)
+7) ![alt text](image-1.png)
+8) to start the application : npm run start 
+9) then install the  asyncStorage : npx expo install @react-native-async-storage/async-storage
+10) ![alt text](image-2.png)
+11) now we have design basic home page after this we are going to setpu the authetication provider service which is kinde 
+
+### ------------- kinde ( https://www.kinde.com/) -----------
+1) https://www.kinde.com/
+2) ![alt text](image-3.png)
+3) ones after login 
+4) ![alt text](image-4.png)
+5) ![alt text](image-5.png)
+6) ![alt text](image-6.png)
+10) ![alt text](image-9.png)
+11) ![alt text](image-10.png)
+12) now we need to add urls 
+13) ![alt text](image-11.png)
+Based on your Expo development server output, here are the URLs you should add to Kinde:
+
+
+
+## ========= setup for supabase for database backend =========
+1) got to : https://supabase.com/
+2) ![alt text](image-14.png)
+3) and create aproject 
+4) ![alt text](image-15.png)
+5) the create a table with columns and valus 
+![alt text](image-16.png)
+6) ![alt text](image-17.png)
+7) ![alt text](image-18.png)
+8) ![alt text](image-19.png)
+9) ![alt text](image-20.png)
+10) now configure this to application 
+11) ![alt text](image-21.png)
+12) ![alt text](image-22.png)
+13) ![alt text](image-23.png)
+14) ![alt text](image-24.png)
+15) ![alt text](image-25.png)
+16) now run the application you will get data as empty beacuse superbase using its own authemtication and we have used the kinde one so we need to disalbe superbase authication 
+17) ![alt text](image-26.png)
+18) ![alt text](image-27.png)
+19) ![alt text](image-28.png)
+20) ![alt text](image-29.png)
+21) ![alt text](image-30.png)
+22) ![alt text](image-31.png)
+23) ![alt text](image-32.png)
+
+## ========== 
+
