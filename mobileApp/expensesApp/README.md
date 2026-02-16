@@ -88,3 +88,27 @@ Based on your Expo development server output, here are the URLs you should add t
 3) ![alt text](image-49.png)
 4) 
 
+## ========= Display Category on Home Screen ====
+1) so to store the type of category we need to create separete table into superbase 
+2) ![alt text](image-50.png)
+3) ![alt text](image-51.png)
+4) ![alt text](image-52.png)
+5) ![alt text](image-53.png)
+6) ![alt text](image-54.png)
+7) ![alt text](image-55.png)
+8) ![alt text](image-56.png)
+9) ![alt text](image-57.png)
+10) ![alt text](image-58.png)
+11) ![alt text](image-59.png)
+12) ![alt text](image-60.png)
+13) ![alt text](image-61.png)
+14) ![alt text](image-62.png)
+15) ![alt text](image-63.png)
+16) ![alt text](image-64.png)
+17) ![alt text](image-65.png)
+18) ![alt text](image-66.png)
+19) ![alt text](image-67.png)
+20) ![alt text](image-68.png)
+
+## ============ 
+

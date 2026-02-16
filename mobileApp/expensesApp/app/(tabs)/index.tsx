@@ -15,13 +15,14 @@ import { Ionicons } from "@expo/vector-icons";
 import { useKindeAuth } from "@kinde/expo";
 import { getUserProfile } from "@kinde/expo/utils";
 import CircularChart from "../../components/CircularChart";
+import CategoryList from "../../components/CategoryList";
 
 export default function Index() {
   const router = useRouter();
   const { logout } = useKindeAuth();
 
   const [loading, setLoading] = useState(false);
-  const [categoryList, setCategoryList] = useState([]);
+  const [categoryList, setCategoryList] = useState<any[]>([]);
 
   useEffect(() => {
     getCategoryList();
@@ -37,7 +38,7 @@ export default function Index() {
 
       const { data, error } = await supabase
         .from("Category")
-        .select("*")
+        .select("*,CategoryItems(*)")
         .eq("created_by", user.email)
         .order("id", { ascending: false });
 
@@ -92,6 +93,7 @@ export default function Index() {
         <View style={styles.contentContainer}>
           {/* Render Categories Here */}
           <CircularChart/>
+          <CategoryList categoryList = {categoryList}/>
         </View>
       </ScrollView>
 
