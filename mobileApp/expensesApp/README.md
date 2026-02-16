@@ -52,5 +52,34 @@ Based on your Expo development server output, here are the URLs you should add t
 22) ![alt text](image-31.png)
 23) ![alt text](image-32.png)
 
-## ========== 
+## ========== Home Screen (Donut Chart) ===
+1) to create donut chart we are going to use the react-native-piechart from npm
+2) https://www.npmjs.com/package/react-native-pie-chart
+3) commnad: npm i react-native-pie-chart
+4) ![alt text](image-33.png)
+5) create a componnet and render there
+6) ![alt text](image-34.png)
+7) ![alt text](image-35.png)
+8) now we need to modify hte default chart to based on our required
+9)  ![alt text](image-36.png)
+
+
+# =====  Google font (App Font) ====
+1) till now we are using basic fonts so but if you want to use the google fonts we can 
+2) ![alt text](image-37.png)
+3) search a particular fonts 
+4) ![alt text](image-38.png)
+5) ![alt text](image-39.png)
+6) ![alt text](image-40.png)
+7) ![alt text](image-41.png)
+8) so if you want to use custom font in expo then we need to follow some steps which is given in expo doc 
+9) https://docs.expo.dev/develop/user-interface/fonts/
+10) ![alt text](image-42.png)
+11) ![alt text](image-43.png)
+12) command: npx expo install expo-font
+13) ![alt text](image-44.png)
+14) commnad: npx expo install expo-font expo-splash-screen
+15) ![alt text](image-45.png)
+16) ![alt text](image-46.png)
+
 

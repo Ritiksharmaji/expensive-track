@@ -14,6 +14,7 @@ import Header from "../../components/Header";
 import { Ionicons } from "@expo/vector-icons";
 import { useKindeAuth } from "@kinde/expo";
 import { getUserProfile } from "@kinde/expo/utils";
+import CircularChart from "../../components/CircularChart";
 
 export default function Index() {
   const router = useRouter();
@@ -78,18 +79,19 @@ export default function Index() {
           <Header />
 
           {/* 🔥 Logout Button */}
-          <TouchableOpacity
+          {/* <TouchableOpacity
             style={styles.logoutBtn}
             onPress={handleLogout}
           >
             <Ionicons name="log-out-outline" size={20} color="white" />
             <Text style={styles.logoutText}>Logout</Text>
-          </TouchableOpacity>
+          </TouchableOpacity> */}
         </View>
 
         {/* CONTENT SECTION */}
         <View style={styles.contentContainer}>
           {/* Render Categories Here */}
+          <CircularChart/>
         </View>
       </ScrollView>
     </View>
