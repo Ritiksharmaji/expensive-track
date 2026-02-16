@@ -29,7 +29,12 @@ export default function RootLayout() {
         clientId: "a39e0c114eee45caa2aec673e2252029",
       }}
     >
-      <Stack screenOptions={{ headerShown: false }} />
+      <Stack screenOptions={{ headerShown: false }}>
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }}/>
+        <Stack.Screen name="add-new-category" 
+            options={
+              {presentation:'modal',  headerShown: true, headerTitle:'Add New Category' }}/>
+      </Stack>
     </KindeAuthProvider>
   );
 }

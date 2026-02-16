@@ -7,7 +7,7 @@ import {
   Text,
 } from "react-native";
 import React, { useEffect, useState } from "react";
-import { useRouter } from "expo-router";
+import { Link, useRouter } from "expo-router";
 import { supabase } from "../../utils/SupabaseConfig";
 import Colors from "../../utils/Colors";
 import Header from "../../components/Header";
@@ -94,6 +94,14 @@ export default function Index() {
           <CircularChart/>
         </View>
       </ScrollView>
+
+      <View style={styles.adBtnContainer}>
+        <Link href={'/add-new-category'}>
+          <Ionicons name="add-circle" size={64} color={Colors.PRIMARY} />
+        </Link>
+      </View>
+
+
     </View>
   );
 }
@@ -102,6 +110,7 @@ const styles = StyleSheet.create({
   container: {
     marginTop: 20,
     flex: 1,
+    position: 'relative',
   },
 
   headerContainer: {
@@ -129,4 +138,10 @@ const styles = StyleSheet.create({
     padding: 20,
     marginTop: -60,
   },
+  adBtnContainer:{
+      position:'absolute',
+      bottom:16,
+      right:16,
+      
+    }
 });

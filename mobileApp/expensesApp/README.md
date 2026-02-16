@@ -82,4 +82,9 @@ Based on your Expo development server output, here are the URLs you should add t
 15) ![alt text](image-45.png)
 16) ![alt text](image-46.png)
 
+## ============ Add New Category/Budget ==========
+1) ![alt text](image-47.png)
+2) ![alt text](image-48.png)
+3) ![alt text](image-49.png)
+4) 
 
