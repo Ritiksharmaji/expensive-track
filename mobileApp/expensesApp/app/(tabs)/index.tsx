@@ -92,7 +92,8 @@ export default function Index() {
         {/* CONTENT SECTION */}
         <View style={styles.contentContainer}>
           {/* Render Categories Here */}
-          <CircularChart/>
+          {/* <CircularChart/> */}
+          <CircularChart categoryList={categoryList} />
           <CategoryList categoryList = {categoryList}/>
         </View>
       </ScrollView>

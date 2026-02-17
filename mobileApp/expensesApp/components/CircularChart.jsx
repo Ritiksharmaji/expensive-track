@@ -1,31 +1,112 @@
 import { View, Text, StyleSheet } from 'react-native'
 import React, { useEffect, useState } from 'react'
 import PieChart from 'react-native-pie-chart'
-import Colors from '../utils/Colors';
-import { MaterialCommunityIcons } from '@expo/vector-icons';
+import Colors from '../utils/Colors'
+import { MaterialCommunityIcons } from '@expo/vector-icons'
 
-export default function CircularChart() {
-const widthAndHeight = 150;
-const [values, setValues] = useState([1]);
-const [sliceCoolors, setSliceColors] = useState([Colors.GRAY]);
+export default function CircularChart({ categoryList }) {
 
-    const series = [
-      { value: 430, color: '#fbd203' },
-      { value: 321, color: '#ffb300' },
-      { value: 185, color: '#ff9100' },
-      { value: 123, color: '#ff6c00' },
-    ]
-return (
+  const widthAndHeight = 150
+  const [series, setSeries] = useState([])
+  const [totalCalculatedEstimate, setTotalCalculatedEstimate] = useState(0)
+
+  useEffect(() => {
+    if (categoryList) {
+      updateCircularChart()
+    }
+  }, [categoryList])
+
+  const updateCircularChart = () => {
+
+    let total = 0
+    let chartData = []
+    let otherCost = 0
+
+    categoryList.forEach((category, index) => {
+
+      let categoryTotal = 0
+
+      category.CategoryItems?.forEach((item) => {
+        const cost = Number(item.cost) || 0
+        categoryTotal += cost
+        total += cost
+      })
+
+      if (index < 4) {
+        chartData.push({
+          value: categoryTotal,
+          color: Colors.COLOR_LIST[index]
+        })
+      } else {
+        otherCost += categoryTotal
+      }
+    })
+
+    // Add "Other" slice
+    if (otherCost > 0) {
+      chartData.push({
+        value: otherCost,
+        color: Colors.COLOR_LIST[4]
+      })
+    }
+
+    // If no data
+    if (chartData.length === 0) {
+      chartData = [{
+        value: 1,
+        color: Colors.GRAY
+      }]
+    }
+
+    setSeries(chartData)
+    setTotalCalculatedEstimate(total)
+  }
+
+  return (
     <View style={styles.continer}>
-      <Text style={styles.title}>Doughnut : 20$</Text>
+      <Text style={{ fontSize: 20, fontFamily: 'outfit' }}>
+        Total Estimate : 
+        <Text style={{ fontFamily: 'outfit-bold' }}>
+          ${totalCalculatedEstimate}
+        </Text>
+      </Text>
+
       <View style={styles.subContainer}>
-        <PieChart widthAndHeight={widthAndHeight} series={series} cover={0.65} />
-      <View>
-          <MaterialCommunityIcons 
-            name="checkbox-blank-circle" 
-            size={24} color={Colors.GRAY} />
-            <Text style={styles.subtitle} >NA</Text>
-      </View>
+
+        {categoryList?.length > 0 &&
+          <PieChart
+            widthAndHeight={widthAndHeight}
+            series={series}
+            coverRadius={0.65}
+            coverFill={'#FFF'}
+          />
+        }
+
+        {categoryList?.length === 0 ?
+          <View style={styles.chartNameContainer}>
+            <MaterialCommunityIcons
+              name="checkbox-blank-circle"
+              size={24}
+              color={Colors.GRAY}
+            />
+            <Text>NA</Text>
+          </View>
+          :
+          <View>
+            {categoryList.map((category, index) =>
+              index <= 4 && (
+                <View key={index} style={styles.chartNameContainer}>
+                  <MaterialCommunityIcons
+                    name="checkbox-blank-circle"
+                    size={24}
+                    color={Colors.COLOR_LIST[index]}
+                  />
+                  <Text>{index < 4 ? category.name : 'Other'}</Text>
+                </View>
+              )
+            )}
+          </View>
+        }
       </View>
     </View>
   )

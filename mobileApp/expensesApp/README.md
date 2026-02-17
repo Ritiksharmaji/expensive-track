@@ -110,5 +110,32 @@ Based on your Expo development server output, here are the URLs you should add t
 19) ![alt text](image-67.png)
 20) ![alt text](image-68.png)
 
-## ============ 
+## ============ Add New Category Item =======
+1) npm install base64-arraybuffer
+2) npx expo install expo-image-picker
+3) to store the image on the supabse we need to create a bucket into it 
+4) ![alt text](image-69.png)
+5) ![alt text](image-70.png)
+6) ![alt text](image-71.png)
+7) ![alt text](image-72.png)
+8) to get the url:
+9) ![alt text](image-73.png)
+10) ![alt text](image-74.png)
+11) chnage the policies to access 
+12) ![alt text](image-75.png)
+13) ![alt text](image-76.png)
+14) ![alt text](image-77.png)
+15) ![alt text](image-78.png)
+16) ![alt text](image-79.png)
+17) ![alt text](image-80.png)
+18) ![alt text](image-81.png)
+19) ![alt text](image-82.png)
+20) ![alt text](image-83.png)
+21) ![alt text](image-84.png)
+
+## ============= Update Donut Chart  =========
+1) ![alt text](image-85.png)
+
+
+
 

@@ -27,8 +27,8 @@ export default function CategoryDetails() {
     <View style={{padding:20,marginTop:20,flex:1,backgroundColor:Colors.WHITE}}>
         <ScrollView showsVerticalScrollIndicator={false}>
             <TouchableOpacity onPress={()=>router.replace('/(tabs)')}>
-            <Ionicons name="arrow-back-circle" size={44} color="black" />
-      </TouchableOpacity>
+                <Ionicons name="arrow-back-circle" size={44} color="black" />
+            </TouchableOpacity>
         <CourseInfo categoryData={categoryData} />
 
         <CourseItemList categoryData={categoryData}
