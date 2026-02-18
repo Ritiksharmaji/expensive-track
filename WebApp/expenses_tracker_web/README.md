@@ -139,4 +139,54 @@ className="font-outfit"
 
 If you tell me whether you're using Tailwind in this project, I’ll give you the best professional setup like in production apps.
 
+## =========== Creating Landing Page , Authentication and SideNavBar  =============
+1) as per now we know that next js works as file based routing so when we create any-folder and inside that folder when we create page.js then to access that we need to just hit the url as folder name then it will render but in case of components we don't want to render them directory as pages so to create folder for compontens or any file which you don't want to render them directoty start folder name with _folder name then it will not render then 
+2) ![alt text](image-14.png)
+3) to download some logo we can ref the website: https://logoipsum.com/
+4) ![alt text](image-15.png)
+5) to create Hero section we are going to use the : https://www.hyperui.dev/ which is tailwings css based resuebla components 
+6) ![alt text](image-16.png)
+7) ![alt text](image-17.png)
+8) ![alt text](image-18.png)
+9) ![alt text](image-19.png)
+10) ![alt text](image-20.png)
+
+# ------ Authentication ---------
+1) for the authentication we are going to use the clerk: https://clerk.com/
+2) ![alt text](image-21.png)
+3) ![alt text](image-22.png)
+4) ![alt text](image-23.png)
+5) ![alt text](image-24.png)
+6) now we are going to install the clerk to our nextJs application : npm install @clerk/nextjs
+7) ![alt text](image-25.png)
+8) then Set your Clerk API keys to .env file: 
+9) ![alt text](image-26.png)
+10) Add clerkMiddleware() to your app  
+11) after adding clerkMiddleware() to proxy.ts file now add the ClerkProvider  to root directory file 
+12) ![alt text](image-27.png)
+13) after that we need to integrate the signIn and singUp page 
+14) ![alt text](image-28.png)
+15) ![alt text](image-29.png)
+16) Build your own sign-up page for your Next.js app with Clerk
+17) https://clerk.com/docs/nextjs/guides/development/custom-sign-up-page
+18) so follo the doc to implemente the https://clerk.com/docs/nextjs/guides/development/custom-sign-in-or-up-page 
+19) from Build your own sign-in-or-up page for your Next.js app with Clerk <= to =>  custom-sign-up-page
+20) ![alt text](image-30.png)
+21) then run tha application : npm run dev 
+22) ![alt text](image-31.png)
+23) no as we can see that is default cler sign-in page now we are going to implemnt our own  for that lets use the usable components https://www.hyperui.dev/
+24) ![alt text](image-32.png)
+25) ![alt text](image-33.png)
+26) after successfule login user will redirec to home page
+27) ![alt text](image-34.png)
+28) ![alt text](image-35.png)
+29) ![alt text](image-36.png)
+30) ![alt text](image-37.png)
+31) 
+
+## ------------ creating sidebar --------------
+1) ![alt text](image-38.png)
+2) ![alt text](image-39.png)
+
+
 

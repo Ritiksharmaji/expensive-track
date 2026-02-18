@@ -1,7 +1,17 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@theme {
+  --color-primary: #16a34a;
+  --color-secondary: #1e293b;
+  --color-softGray: #f1f5f9;
 
+  --color-brand-light: #34d399;
+  --color-brand: #10b981;
+  --color-brand-dark: #047857;
+}
+
+/* 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -123,4 +133,4 @@
   body {
     @apply bg-background text-foreground;
   }
-}
+} */
