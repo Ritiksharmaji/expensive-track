@@ -1,6 +1,8 @@
 import Image from "next/image";
 import React from "react";
 import heroImage from "../../public/image.png";
+import Link from "next/link";
+
 
 function Hero() {
   return (
@@ -22,20 +24,14 @@ function Hero() {
       </p>
 
       <div className="flex gap-4 justify-center pt-4">
-        <a
-          className="rounded border border-indigo-600 bg-indigo-600 px-6 py-3 font-medium text-white shadow-sm hover:bg-indigo-700"
-          href="#"
-        >
-          Get Started
-        </a>
+      <Link
+        href="/dashboard"
+        className="rounded border border-indigo-600 bg-indigo-600 px-6 py-3 font-medium text-white shadow-sm hover:bg-indigo-700 transition"
+      >
+        Get Started
+      </Link>
+</div>
 
-        <a
-          className="rounded border border-gray-200 px-6 py-3 font-medium text-gray-700 shadow-sm hover:bg-gray-50 hover:text-gray-900"
-          href="#"
-        >
-          Learn More
-        </a>
-      </div>
     </div>
 
   </div>

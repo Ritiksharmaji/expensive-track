@@ -18,7 +18,7 @@ function SideNav() {
 
   const menuLists = [
     { id: 1, name: 'Dashboard', icon: LayoutGrid, path: '/dashboard' },
-    { id: 2, name: 'Budgets', icon: ArrowLeftRight, path: '/dashboard/budget' },
+    { id: 2, name: 'Budgets', icon: ArrowLeftRight, path: '/dashboard/budgets' },
     { id: 3, name: 'Expenses', icon: Wallet, path: '/dashboard/expenses' },
     { id: 4, name: 'Upgrade', icon: BarChart3, path: '/dashboard/upgrade' },
     { id: 5, name: 'Reports', icon: BarChart3, path: '/dashboard/reports' },
