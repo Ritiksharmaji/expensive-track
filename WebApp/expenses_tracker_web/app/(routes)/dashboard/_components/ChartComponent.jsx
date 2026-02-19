@@ -1,6 +1,6 @@
 'use client'
 
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import {
   BarChart,
   Bar,
@@ -12,15 +12,27 @@ import {
   Legend
 } from 'recharts'
 
-const data = [
-  { name: 'Shopping', totalSpend: 150, amount: 2300 },
-  { name: 'Home Decor', totalSpend: 3200, amount: 7000 },
-  { name: 'Garden', totalSpend: 100, amount: 1500 },
-  { name: 'Car', totalSpend: 200, amount: 2500 },
-  { name: 'Youtube', totalSpend: 1000, amount: 6000 },
-]
+import { getCategorySummary } from '@/utils/CommonFunction'
+import { categoryData } from '@/utils/Data/categoryData'
 
 function ChartComponent() {
+
+  const [data, setData] = useState([])
+
+  useEffect(() => {
+    const chartData = categoryData.map((cat) => {
+      const summary = getCategorySummary(cat)
+
+      return {
+        name: cat.name,
+        totalSpend: summary.totalSpend,
+        amount: summary.assignedBudget,
+      }
+    })
+
+    setData(chartData)
+  }, [])
+
   return (
     <div className="bg-white p-6 rounded-xl shadow-sm border">
       <h2 className="text-lg font-semibold mb-6">Activity</h2>
@@ -28,17 +40,20 @@ function ChartComponent() {
       <ResponsiveContainer width="100%" height={300}>
         <BarChart data={data}>
           <CartesianGrid strokeDasharray="3 3" vertical={false} />
-          
+
           <XAxis dataKey="name" />
           <YAxis />
           <Tooltip />
           <Legend />
 
+          {/* Spend */}
           <Bar
             dataKey="totalSpend"
             fill="#4338CA"
             radius={[6, 6, 0, 0]}
           />
+
+          {/* Budget */}
           <Bar
             dataKey="amount"
             fill="#A5B4FC"

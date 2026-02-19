@@ -1,25 +1,39 @@
 'use client'
 
-import React from 'react'
-import { Trash2 } from 'lucide-react'
-
-const expenses = [
-  { id: 1, name: 'Shirts Adidas', amount: 150, date: '20/04/2024', budgetId: 1 },
-  { id: 2, name: 'Leaving Room', amount: 800, date: '20/04/2024', budgetId: 2 },
-  { id: 3, name: 'Bath', amount: 1000, date: '20/04/2024', budgetId: 3 },
-  { id: 4, name: 'Mowing', amount: 90, date: '20/04/2024', budgetId: 4 },
-]
-
+import React, { useEffect, useState } from 'react'
+import { useUser } from '@clerk/nextjs'
+import ExpenseItem from './ExpenseItem'
+import { expenseData } from '../../../../utils/Data/expenseData'
 
 function LatestExpenses() {
+  const { user, isLoaded } = useUser()
+  const [expenses, setExpenses] = useState([])
+
+  useEffect(() => {
+    if (!isLoaded || !user) return
+
+    const sortedExpenses = [...expenseData]
+      .sort((a, b) => new Date(b.created_at) - new Date(a.created_at))
+      .slice(0, 5) // ✅ only latest 5
+
+    setExpenses(sortedExpenses)
+  }, [user, isLoaded])
+
+  // ✅ delete handler
+  const handleDelete = (id) => {
+    setExpenses(prev => prev.filter(item => item.id !== id))
+  }
+
   return (
     <div className="bg-white p-6 rounded-xl shadow-sm border">
-      <h2 className="text-lg font-semibold mb-6">Latest Expenses</h2>
+      <h2 className="text-lg font-semibold mb-6">
+        Latest Expenses
+      </h2>
 
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
-          
-          {/* Table Header */}
+
+          {/* Header */}
           <thead>
             <tr className="bg-gray-100 text-left text-gray-600">
               <th className="py-3 px-4 rounded-l-lg">Name</th>
@@ -29,29 +43,23 @@ function LatestExpenses() {
             </tr>
           </thead>
 
-          {/* Table Body */}
+          {/* Body */}
           <tbody className="divide-y">
-            {expenses.map((expense) => (
-              <tr
-                key={expense.id}
-                className="hover:bg-gray-50 transition"
-              >
-                <td className="py-3 px-4 font-medium">
-                  {expense.name}
-                </td>
-                <td className="py-3 px-4">
-                  ${expense.amount}
-                </td>
-                <td className="py-3 px-4 text-gray-500">
-                  {expense.date}
-                </td>
-                <td className="py-3 px-4">
-                  <button className="text-red-500 hover:text-red-600 transition">
-                    <Trash2 size={18} />
-                  </button>
+            {expenses.length > 0 ? (
+              expenses.map((expense) => (
+                <ExpenseItem
+                  key={expense.id}
+                  item={expense}          // ✅ fixed prop name
+                  onDelete={handleDelete} // ✅ delete working
+                />
+              ))
+            ) : (
+              <tr>
+                <td colSpan="4" className="text-center py-6 text-gray-500">
+                  No expenses found
                 </td>
               </tr>
-            ))}
+            )}
           </tbody>
 
         </table>

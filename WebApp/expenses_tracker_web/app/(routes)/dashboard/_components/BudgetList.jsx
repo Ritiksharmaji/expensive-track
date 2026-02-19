@@ -1,6 +1,10 @@
 'use client'
 
 import Link from 'next/link'
+import { useEffect, useState } from 'react'
+import { useUser } from '@clerk/nextjs'
+import { fetchCategories,calculateDashboard } from '../../../../utils/CommonFunction'
+import BudgetItem from './BudgetItem'
 
 export default function BudgetList({
   budgets = [],
@@ -8,11 +12,28 @@ export default function BudgetList({
   limit = null,
   variant = 'grid',
 }) {
-  const displayedBudgets = limit
-    ? budgets.slice(0, limit)
-    : budgets
-
   const isGrid = variant === 'grid'
+  const { user, isLoaded } = useUser()
+  const [categories, setCategories] = useState([])
+
+  const displayedBudgets = limit
+    ? categories.slice(0, limit)
+    : categories
+
+  useEffect(() => {
+    if (isLoaded && user) {
+      const email = user.primaryEmailAddress?.emailAddress
+
+      fetchCategories(email).then((data) => {
+        setCategories(data)
+      })
+    }
+  }, [user, isLoaded])
+
+  console.log("categories in budgetlist", categories)
+  const result = calculateDashboard(categories);
+  console.log("data:",result);
+  
 
   return (
     <div
@@ -22,7 +43,7 @@ export default function BudgetList({
           : 'flex flex-col gap-4'
       }
     >
-      {/* ✅ Create Budget Card FIRST */}
+      {/* Create Budget Card FIRST */}
       {showCreateCard && (
         <Link
           href="/dashboard/budgets"
@@ -38,50 +59,14 @@ export default function BudgetList({
         </Link>
       )}
 
-      {/* Budgets */}
-      {displayedBudgets.map((budget) => {
-        const remaining = budget.total - budget.spend
-        const percentage = (budget.spend / budget.total) * 100
-
-        return (
-          <Link
-            key={budget.id}
-            href={`/dashboard/budgets/${budget.id}`}
-            className={
-              isGrid
-                ? 'bg-white border rounded-xl p-6 shadow-sm hover:shadow-md transition space-y-4'
-                : 'border rounded-lg p-4 hover:bg-gray-50 transition'
-            }
-          >
-            <div className="flex justify-between items-center">
-              <div>
-                <h3 className="font-semibold text-sm">
-                  {budget.name}
-                </h3>
-                <p className="text-xs text-gray-500">
-                  {budget.items} Item
-                </p>
-              </div>
-
-              <h3 className="font-semibold text-indigo-600 text-sm">
-                ${budget.total}
-              </h3>
-            </div>
-
-            <div className="flex justify-between text-xs text-gray-500 mt-2">
-              <span>${budget.spend} Spend</span>
-              <span>${remaining} Remaining</span>
-            </div>
-
-            <div className="w-full bg-gray-200 h-1.5 rounded-full overflow-hidden mt-2">
-              <div
-                className="bg-indigo-600 h-1.5 rounded-full transition-all"
-                style={{ width: `${percentage}%` }}
-              />
-            </div>
-          </Link>
-        )
-      })}
+      {/* Budget Items */}
+      {displayedBudgets.map((cat) => (
+        <BudgetItem
+          key={cat.id}
+          cat={cat}
+          isGrid={isGrid}
+        />
+      ))}
     </div>
   )
 }

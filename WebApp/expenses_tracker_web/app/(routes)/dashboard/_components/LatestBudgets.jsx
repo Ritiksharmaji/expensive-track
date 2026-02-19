@@ -15,7 +15,6 @@ export default function LatestBudgets() {
       <h2 className="text-lg font-semibold">Latest Budgets</h2>
 
       <BudgetList
-            budgets={budgets}
             limit={5}
             variant="compact"
           />

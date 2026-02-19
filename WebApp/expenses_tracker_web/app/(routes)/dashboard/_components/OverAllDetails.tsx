@@ -12,9 +12,9 @@ interface Props {
 
 export default function OverAllDetails({
   name = "User",
-  totalBudget,
-  totalSpend,
-  totalBudgets
+  totalBudget=100,
+  totalSpend=100,
+  totalBudgets=10,
 }: Props) {
 
   const cards = [

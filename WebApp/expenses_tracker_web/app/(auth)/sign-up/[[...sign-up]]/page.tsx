@@ -29,7 +29,7 @@ export default function SignUpPage() {
       {/* RIGHT SIDE — IMAGE */}
       <div className="relative hidden md:flex w-1/2 h-full">
         <Image
-          src="/signup-image.jpg"   // put image in public folder
+          src="/singup.jpg"   // put image in public folder
           alt="Signup Background"
           fill
           className="object-cover"

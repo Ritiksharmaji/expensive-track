@@ -10,7 +10,7 @@ export default function SignInPage() {
       {/* LEFT SIDE */}
       <div className="relative hidden md:flex w-1/2 h-full">
         <Image
-          src="/login-image.jpg" // put your image in public folder
+          src="/singin.jpg" // put your image in public folder
           alt="Login Background"
           fill
           className="object-cover"

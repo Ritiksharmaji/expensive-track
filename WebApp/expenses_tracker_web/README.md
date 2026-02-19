@@ -560,3 +560,11 @@ I’ll fix it instantly 🚀
 2) ![alt text](image-49.png)
 3) ![alt text](image-50.png)
 4) ![alt text](image-51.png)
+![alt text](image-52.png)
+
+## ============= conveting static data of Budgets to dynaic and creating static page for Expenses ========
+1) ![alt text](image-53.png)
+2) ![alt text](image-54.png)
+3) ![alt text](image-55.png)
+4) ![alt text](image-56.png)
+5) 
