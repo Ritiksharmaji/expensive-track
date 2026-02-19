@@ -4,16 +4,10 @@ import React from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { UserButton } from '@clerk/nextjs'
-import { 
-  LayoutGrid, 
-  ArrowLeftRight, 
-  Wallet, 
-  BarChart3
-} from 'lucide-react'
+import { LayoutGrid, ArrowLeftRight, Wallet, BarChart3 } from 'lucide-react'
 import { usePathname } from 'next/navigation'
 
-function SideNav() {
-
+function SideNav({ closeMobile }) {
   const pathname = usePathname()
 
   const menuLists = [
@@ -25,8 +19,7 @@ function SideNav() {
   ]
 
   return (
-    <aside className="h-screen w-64 bg-white border-r flex flex-col justify-between px-6 py-8">
-
+    <aside className="flex flex-col justify-between h-full">
       {/* TOP SECTION */}
       <div>
         <Image 
@@ -39,46 +32,42 @@ function SideNav() {
         />
 
         <nav>
-            <ul className="space-y-3">
-                {menuLists.map((menu) => {
-                    const Icon = menu.icon
-                    const isActive = pathname === menu.path
+          <ul className="space-y-3">
+            {menuLists.map((menu) => {
+              const Icon = menu.icon
+              const isActive = pathname === menu.path
 
-                    return (
-                    <li key={menu.id}>
-                        <Link
-                        href={menu.path}
-                        className={`
-                            flex items-center gap-3 px-4 py-3 rounded-xl
-                            transition-all duration-200
-                            ${
-                            isActive
-                                ? 'bg-primary text-white shadow-md'
-                                : 'text-gray-600 hover:bg-primary/10 hover:text-primary'
-                            }
-                        `}
-                        >
-                        <Icon size={20} />
-                        <span className="text-sm font-medium">
-                            {menu.name}
-                        </span>
-                        </Link>
-                    </li>
-                    )
-                })}
-            </ul>
+              return (
+                <li key={menu.id}>
+                  <Link
+                    href={menu.path}
+                    onClick={closeMobile}
+                    className={`
+                      flex items-center gap-3 px-4 py-3 rounded-xl
+                      transition-all duration-200
+                      ${isActive 
+                        ? 'bg-primary text-white shadow-md' 
+                        : 'text-gray-600 hover:bg-primary/10 hover:text-primary'}
+                    `}
+                  >
+                    <Icon size={20} />
+                    <span className="text-sm font-medium">{menu.name}</span>
+                  </Link>
+                </li>
+              )
+            })}
+          </ul>
         </nav>
       </div>
 
       {/* BOTTOM PROFILE */}
-      <div className="flex items-center gap-3 bg-gray-50 p-4 rounded-xl shadow-sm">
+      <div className="flex items-center gap-3 bg-gray-50 p-4 rounded-xl shadow-sm mt-6">
         <UserButton afterSignOutUrl="/" />
         <div>
           <p className="text-sm font-medium">Profile</p>
           <p className="text-xs text-gray-500">Manage account</p>
         </div>
       </div>
-
     </aside>
   )
 }

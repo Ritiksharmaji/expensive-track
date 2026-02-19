@@ -4,9 +4,10 @@ import React, { useEffect, useState } from 'react'
 import { useRouter, useParams } from 'next/navigation'
 import { useUser } from '@clerk/nextjs'
 import { fetchCategories, updateBudget, deleteBudget } from '@/utils/budgetFunctions'
-import { fetchCategoryItems, createCategoryItem, updateCategoryItem, 
-  deleteCategoryItem ,  deleteAllCategoryItems} from '@/utils/categoryItemFunctions';
+import { createCategoryItem, deleteAllCategoryItems } from '@/utils/categoryItemFunctions';
 import EditBudgetModal from '../../_components/EditBudgetModal'
+import ExpensesList from '../../_components/ExpensesList'
+
 export default function BudgetDetailsPage() {
   const router = useRouter()
   const params = useParams()
@@ -18,6 +19,7 @@ export default function BudgetDetailsPage() {
   const [budgetName, setBudgetName] = useState('')
   const [budgetTotal, setBudgetTotal] = useState('')
   const [budgetIcon, setBudgetIcon] = useState('')
+  const [budgetColor, setBudgetColor] = useState('#6366F1')
   const [editingBudget, setEditingBudget] = useState(false)
   const [isEditModalOpen, setIsEditModalOpen] = useState(false)
 
@@ -32,7 +34,7 @@ export default function BudgetDetailsPage() {
   const [note, setNote] = useState('')
 
   // Computed values
-  const totalSpend = expenses.reduce((acc, curr) => acc + curr.amount, 0)
+  const totalSpend = expenses.reduce((acc, curr) => acc + curr.cost, 0)
   const remaining = budget ? budget.assigned_budget - totalSpend : 0
   const percentage = budget ? (totalSpend / budget.assigned_budget) * 100 : 0
 
@@ -53,22 +55,25 @@ export default function BudgetDetailsPage() {
           id: category.id,
           name: category.name,
           assigned_budget: category.assigned_budget,
-          icon: category.icon,
+          icon: category.icon || "💰",
+          color: category.color || '#6366F1',
           items: category.CategoryItems.length,
         })
         setBudgetName(category.name)
         setBudgetTotal(category.assigned_budget)
-        setBudgetIcon(category.icon)
+        setBudgetIcon(category.icon || "💰")
+        setBudgetColor(category.color || '#6366F1')
 
-        // Map expenses
+        // Map expenses correctly
         setExpenses(
           category.CategoryItems.map(item => ({
             id: item.id,
-            name: item.name,
-            amount: item.cost,
-            note: item.note,
-            imageBase64: item.image,
-            date: new Date(item.created_at).toLocaleDateString(),
+            name: item.name || "Unnamed",
+            cost: item.cost || 0,
+            note: item.note || "",
+            image: item.image ? `data:image/png;base64,${item.image}` : null,
+            created_at: item.created_at || new Date().toISOString(),
+            icon: item.icon || "💰",
           }))
         )
       } catch (err) {
@@ -88,13 +93,15 @@ export default function BudgetDetailsPage() {
         name: budgetName,
         assigned_budget: Number(budgetTotal),
         icon: budgetIcon,
+        color: budgetColor
       })
 
       setBudget({
         ...budget,
         name: updated.name,
         assigned_budget: updated.assigned_budget,
-        icon: updated.icon,
+        icon: updated.icon || "💰",
+        color: updated.color || '#6366F1',
       })
       setEditingBudget(false)
       alert("Budget updated successfully!")
@@ -108,11 +115,10 @@ export default function BudgetDetailsPage() {
   const removeBudget = async () => {
     if (!confirm(`Are you sure you want to delete this budget and all its expenses?`)) return
     try {
-     const response = await deleteAllCategoryItems(categoryId);
-     console.log("response from deleting  all items:", response);
+      await deleteAllCategoryItems(categoryId);
       await deleteBudget(categoryId)
       alert("Budget deleted successfully!")
-      router.push("/") // redirect to homepage or budgets list
+      router.push("/")
     } catch (err) {
       console.error(err)
       alert("Failed to delete budget")
@@ -128,16 +134,19 @@ export default function BudgetDetailsPage() {
         cost: Number(expenseAmount),
         category_id: categoryId,
         note,
-        imageBase64: selectedImageBase64,
+        image: selectedImageBase64,
       })
+
       setExpenses([...expenses, {
         id: savedItem.id,
-        name: savedItem.name,
-        amount: savedItem.cost,
-        note: savedItem.note,
-        imageBase64: savedItem.image,
-        date: new Date(savedItem.created_at).toLocaleDateString(),
+        name: savedItem.name || "Unnamed",
+        cost: savedItem.cost || 0,
+        note: savedItem.note || "",
+        image: savedItem.image ? `data:image/png;base64,${savedItem.image}` : null,
+        created_at: savedItem.created_at || new Date().toISOString(),
+        icon: savedItem.icon || "💰",
       }])
+
       setExpenseName('')
       setExpenseAmount('')
       setNote('')
@@ -170,7 +179,7 @@ export default function BudgetDetailsPage() {
           >
             ✏️ Edit
           </button>
-        }
+          }
           <button onClick={removeBudget} className="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600">🗑 Delete</button>
         </div>
       </div>
@@ -202,12 +211,18 @@ export default function BudgetDetailsPage() {
                 className="w-full border rounded-lg p-2" 
                 placeholder="Icon" 
               />
+              <input 
+                type="color" 
+                value={budgetColor} 
+                onChange={e => setBudgetColor(e.target.value)}
+                className="w-full p-2 h-10 rounded-lg"
+              />
             </div>
           ) : (
             <>
               <div className="flex justify-between items-center">
                 <div className="flex items-center gap-4">
-                  <div className="bg-gray-100 p-3 rounded-full text-xl">{budget.icon}</div>
+                  <div className="p-3 rounded-full text-xl" style={{ backgroundColor: budget.color, color: '#fff' }}>{budget.icon}</div>
                   <div>
                     <h3 className="font-semibold">{budget.name}</h3>
                     <p className="text-sm text-gray-500">{expenses.length} Items</p>
@@ -220,7 +235,7 @@ export default function BudgetDetailsPage() {
                 <span>${remaining} Remaining</span>
               </div>
               <div className="w-full bg-gray-200 h-2 rounded-full overflow-hidden">
-                <div className="bg-indigo-600 h-2 rounded-full transition-all" style={{ width: `${percentage}%` }} />
+                <div className="h-2 rounded-full transition-all" style={{ width: `${percentage}%`, backgroundColor: budget.color }} />
               </div>
             </>
           )}
@@ -261,30 +276,12 @@ export default function BudgetDetailsPage() {
         </div>
       </div>
 
-      {/* Latest Expenses Table */}
-      <div className="bg-white border rounded-xl p-6 shadow-sm">
-        <h2 className="font-semibold text-lg mb-4">Latest Expenses</h2>
-        <table className="w-full text-left">
-          <thead className="bg-gray-100 text-gray-600 text-sm">
-            <tr>
-              <th className="p-3">Name</th>
-              <th className="p-3">Amount</th>
-              <th className="p-3">Date</th>
-              <th className="p-3">Note</th>
-            </tr>
-          </thead>
-          <tbody>
-            {expenses.map(expense => (
-              <tr key={expense.id} className="border-t">
-                <td className="p-3">{expense.name}</td>
-                <td className="p-3">${expense.amount}</td>
-                <td className="p-3">{expense.date}</td>
-                <td className="p-3">{expense.note || '-'}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      {/* Latest three Expenses items */}
+      <ExpensesList
+        expenses={expenses}
+        onDelete={(id) => setExpenses(expenses.filter(exp => exp.id !== id))}
+        limit={3}
+      />
 
       {/* Edit Modal */}
       <EditBudgetModal
