@@ -3,7 +3,8 @@
 import React, { useEffect, useState } from 'react'
 import { useUser } from '@clerk/nextjs'
 import ExpenseItem from './ExpenseItem'
-import { fetchExpenses, deleteExpense } from '../../../../utils/CommonFunction'
+import { fetchExpenses } from '@/utils/CommonFunction'
+import {deleteCategoryItem} from "@/utils/categoryItemFunctions";
 
 function LatestExpenses() {
   const { user, isLoaded } = useUser()
@@ -39,7 +40,7 @@ function LatestExpenses() {
   // ✅ delete handler (backend + UI)
   const handleDelete = async (id) => {
     try {
-      await deleteExpense(id)
+      await deleteCategoryItem(id)
 
       setExpenses(prev =>
         prev.filter(item => item.id !== id)

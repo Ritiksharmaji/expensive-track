@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useUser } from "@clerk/nextjs";
 import ExpensesList from "../_components/ExpensesList";
 import { fetchExpenses, deleteExpense } from "../../../../utils/CommonFunction";
+import {deleteCategoryItem ,fetchCategoryItems} from "@/utils/categoryItemFunctions";
 
 export default function ExpensesPage() {
   const { user, isLoaded } = useUser();
@@ -36,7 +37,7 @@ export default function ExpensesPage() {
   // ✅ Delete
   const handleDelete = async (id) => {
     try {
-      await deleteExpense(id);
+      await deleteCategoryItem(id);
 
       setExpenses((prev) =>
         prev.filter((item) => item.id !== id)

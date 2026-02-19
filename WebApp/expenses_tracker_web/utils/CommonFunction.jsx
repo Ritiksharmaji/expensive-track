@@ -66,54 +66,10 @@ export const getCategorySummary = (category) => {
 };
 
 
-// ✅ Get all expenses
+// Get all expenses for a user (with email filter)
 export const fetchExpenses = async (email) => {
   const res = await fetch(`/api/expenses?email=${email}`);
-
-  const result = await res.json();
-  console.log("API response for fetchExpenses:", result);
-
-  return result; // ⚠️ IMPORTANT (not result.data)
+  return await res.json();
 };
 
 
-
-// ✅ Create new expense
-export const createExpense = async (expenseData) => {
-  const res = await fetch("/api/expenses", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(expenseData),
-  });
-
-  const result = await res.json();
-  return result.data;
-};
-
-
-// ✅ Delete expense
-export const deleteExpense = async (id) => {
-  const res = await fetch(`/api/expenses/${id}`, {
-    method: "DELETE",
-  });
-
-  const result = await res.json();
-  return result;
-};
-
-
-// ✅ Update expense (optional but useful)
-export const updateExpense = async (id, updatedData) => {
-  const res = await fetch(`/api/expenses/${id}`, {
-    method: "PUT",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(updatedData),
-  });
-
-  const result = await res.json();
-  return result.data;
-};

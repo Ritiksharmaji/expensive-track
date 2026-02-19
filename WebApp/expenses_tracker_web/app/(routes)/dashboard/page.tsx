@@ -5,7 +5,8 @@ import LatestBudgets from "./_components/LatestBudgets";
 import LatestExpenses from "./_components/LatestExpenses";
 import { useUser } from "@clerk/nextjs";
 import { useEffect, useState } from "react";
-import { calculateDashboard, fetchCategories } from "@/utils/CommonFunction";
+import { calculateDashboard } from "@/utils/CommonFunction";
+import { fetchCategories } from "@/utils/budgetFunctions";
 
 export default function DashboardPage() {
   const { user, isLoaded } = useUser();

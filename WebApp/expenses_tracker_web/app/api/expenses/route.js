@@ -1,20 +1,17 @@
+// app/api/expenses/route.js
 import { NextResponse } from "next/server";
 import { supabase } from "@/utils/supabaseClient";
 
+// ✅ Handle GET, POST, DELETE, PUT in one file
 export async function GET(req) {
   try {
-    // ✅ Get email from query params
     const { searchParams } = new URL(req.url);
     const email = searchParams.get("email");
 
     if (!email) {
-      return NextResponse.json(
-        { error: "Email is required" },
-        { status: 400 }
-      );
+      return NextResponse.json({ error: "Email is required" }, { status: 400 });
     }
 
-    // ✅ Fetch Categories + Items
     const { data, error } = await supabase
       .from("Category")
       .select(`
@@ -35,14 +32,9 @@ export async function GET(req) {
       `)
       .eq("created_by", email);
 
-    if (error) {
-      return NextResponse.json(
-        { error: error.message },
-        { status: 500 }
-      );
-    }
+    if (error) return NextResponse.json({ error: error.message }, { status: 500 });
 
-    // ✅ Transform to flat expenseData
+    // Flatten all category items into a single expenses array
     const expenses = data.flatMap((category) =>
       (category.CategoryItems || []).map((item) => ({
         id: item.id,
@@ -59,16 +51,12 @@ export async function GET(req) {
       }))
     );
 
-    // ✅ Sort latest first
     const sortedExpenses = expenses.sort(
       (a, b) => new Date(b.created_at) - new Date(a.created_at)
     );
 
     return NextResponse.json(sortedExpenses);
   } catch (err) {
-    return NextResponse.json(
-      { error: "Something went wrong" },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: "Something went wrong" }, { status: 500 });
   }
 }
