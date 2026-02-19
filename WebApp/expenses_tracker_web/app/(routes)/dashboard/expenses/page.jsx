@@ -1,26 +1,54 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useUser } from "@clerk/nextjs";
 import ExpensesList from "../_components/ExpensesList";
-import { expenseData } from "@/utils/Data/expenseData";
+import { fetchExpenses, deleteExpense } from "../../../../utils/CommonFunction";
 
 export default function ExpensesPage() {
+  const { user, isLoaded } = useUser();
+
   const [expenses, setExpenses] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  // ✅ Load expenses with email
+  const loadExpenses = async () => {
+    try {
+      const email = user?.primaryEmailAddress?.emailAddress;
+
+      if (!email) return;
+
+      const data = await fetchExpenses(email);
+      setExpenses(data);
+    } catch (error) {
+      console.error("Error fetching expenses:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   useEffect(() => {
-    setExpenses(expenseData);
-  }, []);
+    if (isLoaded && user) {
+      loadExpenses();
+    }
+  }, [isLoaded, user]);
 
-  const handleDelete = (id) => {
-    setExpenses((prev) =>
-      prev.filter((item) => item.id !== id)
-    );
+  // ✅ Delete
+  const handleDelete = async (id) => {
+    try {
+      await deleteExpense(id);
+
+      setExpenses((prev) =>
+        prev.filter((item) => item.id !== id)
+      );
+    } catch (error) {
+      console.error("Error deleting expense:", error);
+    }
   };
 
   return (
     <div className="p-6 bg-gray-50 min-h-screen">
       
-      {/* Header */}
       <div className="mb-6">
         <h1 className="text-2xl font-bold text-gray-800">
           My Expenses
@@ -30,14 +58,16 @@ export default function ExpensesPage() {
         </p>
       </div>
 
-      {/* Card Container */}
       <div className="bg-white rounded-2xl shadow-sm border p-4">
-        <ExpensesList
-          expenses={expenses}
-          onDelete={handleDelete}
-        />
+        {loading ? (
+          <p className="text-center text-gray-500">Loading...</p>
+        ) : (
+          <ExpensesList
+            expenses={expenses}
+            onDelete={handleDelete}
+          />
+        )}
       </div>
-
     </div>
   );
 }

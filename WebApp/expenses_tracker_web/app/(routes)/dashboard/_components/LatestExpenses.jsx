@@ -3,25 +3,50 @@
 import React, { useEffect, useState } from 'react'
 import { useUser } from '@clerk/nextjs'
 import ExpenseItem from './ExpenseItem'
-import { expenseData } from '../../../../utils/Data/expenseData'
+import { fetchExpenses, deleteExpense } from '../../../../utils/CommonFunction'
 
 function LatestExpenses() {
   const { user, isLoaded } = useUser()
   const [expenses, setExpenses] = useState([])
+  const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    if (!isLoaded || !user) return
+    const loadExpenses = async () => {
+      try {
+        const email = user?.primaryEmailAddress?.emailAddress
+        if (!email) return
 
-    const sortedExpenses = [...expenseData]
-      .sort((a, b) => new Date(b.created_at) - new Date(a.created_at))
-      .slice(0, 5) // ✅ only latest 5
+        const data = await fetchExpenses(email)
 
-    setExpenses(sortedExpenses)
-  }, [user, isLoaded])
+        // ✅ sort + take latest 5
+        const latestFive = [...data]
+          .sort((a, b) => new Date(b.created_at) - new Date(a.created_at))
+          .slice(0, 5)
 
-  // ✅ delete handler
-  const handleDelete = (id) => {
-    setExpenses(prev => prev.filter(item => item.id !== id))
+        setExpenses(latestFive)
+      } catch (error) {
+        console.error("Error fetching latest expenses:", error)
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    if (isLoaded && user) {
+      loadExpenses()
+    }
+  }, [isLoaded, user])
+
+  // ✅ delete handler (backend + UI)
+  const handleDelete = async (id) => {
+    try {
+      await deleteExpense(id)
+
+      setExpenses(prev =>
+        prev.filter(item => item.id !== id)
+      )
+    } catch (error) {
+      console.error("Error deleting expense:", error)
+    }
   }
 
   return (
@@ -45,12 +70,18 @@ function LatestExpenses() {
 
           {/* Body */}
           <tbody className="divide-y">
-            {expenses.length > 0 ? (
+            {loading ? (
+              <tr>
+                <td colSpan="4" className="text-center py-6 text-gray-500">
+                  Loading...
+                </td>
+              </tr>
+            ) : expenses.length > 0 ? (
               expenses.map((expense) => (
                 <ExpenseItem
                   key={expense.id}
-                  item={expense}          // ✅ fixed prop name
-                  onDelete={handleDelete} // ✅ delete working
+                  item={expense}
+                  onDelete={handleDelete}
                 />
               ))
             ) : (
